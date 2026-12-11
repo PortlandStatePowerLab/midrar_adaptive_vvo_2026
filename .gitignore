@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.py
+*.png
+**/cases/
+**/results/
+docs/_book/
+docs/sections/archive
+references/
+voltage_management.md
+.vscode/
+
