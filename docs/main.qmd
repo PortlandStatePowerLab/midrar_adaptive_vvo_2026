@@ -1,0 +1,24 @@
+---
+title: "Advanced Power System Analysis"
+author: "Midrar Adham"
+bibliography: references.bib
+number-sections: true
+format:
+  pdf:
+    tbl-colwidths: false
+    documentclass: report
+    toc: true
+    toc-depth: 3             # Levels of headings to include (default is 3)
+    toc-title: "Contents"    # Custom title for the TOC page/section
+    number-sections: true    # Add numbers to headings and TOC entries
+    lof: true                # Optional: Add a List of Figures
+    lot: true                # Optional: Add a List of Tables
+---
+
+{{< include sections/ch1_intro.qmd >}}
+{{< include sections/ch2_gan_low_lit_review.qmd >}}
+{{< include sections/ch3_research_outline.qmd >}}
+{{< include sections/pge_residential_secondary_topology.qmd >}}
+{{< include sections/ch4_initial_testing.qmd >}}
+{{< include sections/ch6_inverter_reactive_power_derivation.qmd >}}
+{{< include sections/archive.qmd >}}
