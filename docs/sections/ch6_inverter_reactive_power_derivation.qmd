@@ -1709,3 +1709,23 @@ This is an illustrative formulation, not a completed optimization study. The fea
 - Unbalanced multiphase, split-phase and transformer modeling remain to be specified and verified for the intended feeder.
 
 The next research milestone is to reproduce the symbolic two-house derivation by hand, verify the analytical matrix at multiple operating points, and then use the generalized formulation to investigate service-voltage feasibility and inverter participation.
+
+$$
+\hat{b}_{k}^{a} = 
+\begin{bmatrix}
+A_{11} & \cdots & A_{1,N}\\
+\vdots & \ddots & \cdots \\
+A_{N1} & \cdots & A_{NN}
+\end{bmatrix}
+\begin{bmatrix}
+\frac{dv_{1}^{a}}{dQ_{inv,k}^{a}}\\
+\frac{dv_{1}^{b}}{dQ_{inv,k}^{a}}\\
+\frac{dv_{1}^{c}}{dQ_{inv,k}^{a}}\\
+\vdots \\
+\frac{dv_{N}^{a}}{dQ_{inv,k}^{a}}\\
+\frac{dv_{N}^{b}}{dQ_{inv,k}^{a}}\\
+\frac{dv_{N}^{c}}{dQ_{inv,k}^{a}}\\
+\end{bmatrix}
+$$
+
+Note that 
