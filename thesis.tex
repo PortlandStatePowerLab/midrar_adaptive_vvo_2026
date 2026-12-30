@@ -1,0 +1,281 @@
+\documentclass[12pt,letter,oneside, hidelinks]{memoir}
+
+\renewcommand*{\cftfigurename}{Figure\space} % Add prefix "Figure" to LOF
+\renewcommand*{\cfttablename}{Table\space} % Add prefix "Table" to LOT
+
+
+\makeatletter
+
+
+\newcommand\appendix@chapter[1]{%
+  \refstepcounter{chapter}%
+  \orig@chapter*{Appendix \@Alph\c@chapter: #1}%
+  \addcontentsline{toc}{chapter}{Appendix \@Alph\c@chapter: #1}%
+}
+\let\orig@chapter\chapter
+\g@addto@macro\appendix{\let\chapter\appendix@chapter}
+\makeatother
+
+% \usepackage[numbers]{natbib}
+
+
+% 
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    captionpos=b
+}
+
+
+
+
+% \usepackage{natbib}
+% \usepackage{biblatex}
+
+
+% \usepackage[style=numeric]{biblatex}
+\usepackage[numbers]{natbib}
+\bibliographystyle{plain}
+
+
+\usepackage[table]{xcolor} % for cell colors
+\usepackage{changepage,threeparttable} % for wide tables
+\usepackage{alphabeta}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+%\usepackage[dvips]{graphicx}
+\usepackage[pdftex]{graphicx}
+\usepackage{subcaption}
+\usepackage{textcomp}
+\usepackage{siunitx}
+\usepackage{amsmath,amssymb,latexsym}
+%\usepackage{xcolor}
+\usepackage{times}
+\graphicspath{{images/}} % Specifies the directory where pictures are stored
+\usepackage{chngcntr}
+\counterwithout{footnote}{chapter}
+\usepackage[font={footnotesize}]{caption} %Captions are 10pt font
+\usepackage{rotating}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{boxhandler}
+\usepackage{pdflscape}
+\usepackage{enumerate} % For enumerating lists
+\usepackage{enumitem} % more enumerating stuff
+\usepackage{geometry}
+% \usepackage{amsmath}
+\usepackage{lipsum}
+\usepackage{scrextend}
+\usepackage{makecell}
+% \usepackage{caption}
+\usepackage{algorithm}
+% PDF VIEW
+ \geometry{total={8.5in,11in},
+ left=1.5in,right=1in,%
+ top=1in,bottom=1.41in}
+% PRINT
+%
+\usepackage{hyperref}
+%\usepackage{fancyhdr}
+% \usepackage[sort]{natbib}
+%\usepackage{cleveref}
+% \usepackage{arydshln}
+% \usepackage{minted} %for inserting VHDL code
+\usepackage[toc, acronym, nopostdot, nonumberlist]{glossaries}
+\input{glossary}
+\renewcommand\contentsname{Table of Contents}
+
+% \titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcommand{\subsubsubsection}[1]{\paragraph{#1}}
+
+
+\makechapterstyle{pdxch}{%
+\renewcommand{\chapterheadstart}{\vspace*{\beforechapskip}\hrule\medskip}
+\renewcommand{\chapnamefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\chapnumfont}{\normalfont\normalsize\bfseries}
+\renewcommand{\chaptitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\printchaptername}{\bfseries}
+\renewcommand{\chapternamenum}{ }
+\renewcommand{\printchapternum}{\chapnumfont \thechapter}
+\renewcommand{\afterchapternum}{ }
+\renewcommand{\afterchaptertitle}{\par\nobreak\medskip\hrule\vskip
+\afterchapskip}
+}
+\chapterstyle{pdxch}%
+\makechapterstyle{pdxapp}{%
+\renewcommand{\chapterheadstart}{\vspace*{\beforechapskip}\hrule\medskip}
+\renewcommand{\chapnamefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\chapnumfont}{\normalfont\normalsize\bfseries}
+\renewcommand{\chaptitlefont}{\normalfont\normalsize\bfseries}
+\renewcommand{\printchaptername}{\bfseries Appendix}
+\renewcommand{\chapternamenum}{ }
+\renewcommand{\printchapternum}{\chapnumfont \thechapter}
+\renewcommand{\afterchapternum}{: }
+\renewcommand{\afterchaptertitle}{\par\nobreak\medskip\hrule\vskip
+\afterchapskip}
+}
+%
+\setsecheadstyle{\normalfont\normalsize\bfseries}
+\setsubsecheadstyle{\normalfont\normalsize\bfseries\indent}
+\setsubsubsecheadstyle{\normalfont\normalsize\bfseries\indent\indent}
+%
+
+\pagestyle{plain}
+\makepagestyle{plain}
+\makeevenfoot{plain}{}{}{\thepage}
+\makeoddfoot{plain}{}{}{\thepage}
+
+\maxsecnumdepth{subsubsection} % chapters, sections, and subsections are numbered
+\maxtocdepth{subsection} % chapters, sections, and subsections are in the Table of Contents
+\linespread{2}
+\widowpenalty=8999 
+\clubpenalty=8999 
+
+%-------------------------------------------------------------
+\begin{document}
+%-------------------------------------------------------------
+%   TITLEPAGE
+%-------------------------------------------------------------
+\input{Titlepage}
+%-------------------------------------------------------------
+%% COPYRIGHT NOTICE
+%-------------------------------------------------------------
+\input{Sections/Copyright}
+\frontmatter
+%-------------------------------------------------------------
+%% ABSTRACT
+%-------------------------------------------------------------
+\chapter{Abstract}
+\input{Sections/Abstract}
+\clearpage
+%-------------------------------------------------------------
+%% DEDICATION
+%-------------------------------------------------------------
+\chapter{Dedication}
+\input{Sections/Dedication}
+\clearpage
+%-------------------------------------------------------------
+%% ACKNOWLEDGEMENTS
+%-------------------------------------------------------------
+\chapter{Acknowledgements}
+\input{Sections/Acknowledgements}
+\clearpage
+%-------------------------------------------------------------
+\begin{SingleSpace}
+%\setcounter{tocdepth}{2}
+\tableofcontents*
+\clearpage
+\listoftables
+
+\clearpage
+\listoffigures
+
+\printglossary[type=\acronymtype]
+\clearpage
+\end{SingleSpace}
+%-------------------------------------------------------------
+%% MAIN DOCUMENT
+%-------------------------------------------------------------
+\mainmatter
+
+\chapter{Introduction}
+\input{Sections/Introduction}
+\clearpage
+
+\chapter{Literature Review}
+\input{Sections/Literature Review}
+\newpage
+
+
+
+\chapter{Methodology}
+\label{chap:Methodology}
+\input{Sections/Methodology}
+\newpage
+
+
+
+\chapter{Simulation and Evaluation}
+\label{chap:simulation}
+\input{Sections/Simulation and Evaluation}
+\newpage
+
+
+\chapter{Expected Contributions}
+\label{sec:Preliminary Results}
+\input{Sections/Expected Contributions}
+\clearpage
+
+
+
+\chapter{Conclusions}
+\input{Sections/Conclusion}
+\newpage
+
+\chapter{Future Work}
+\input{Future Work}
+\newpage
+
+%-------------------------------------------------------------
+%% BIBLIOGRAPHY
+%-------------------------------------------------------------
+\bibliography{bibfile}
+\clearpage
+%-------------------------------------------------------------
+%% APPENDICES
+%-------------------------------------------------------------
+
+\appendix
+\chapterstyle{pdxapp}
+
+% \setcounter{chapter}{-1}
+% \chapter{Python Code}
+% \chapter{Experts’ Evaluation Datasets}
+% \input{Appendix  Experts’ Evaluation} Appendix  Experts’ Evaluation
+% \input{Appendix Experts’ Evaluation} 
+% \label{Appendix}
+
+
+
+ %-------------------------------------------------------------
+%%  Appenddix2.tex
+%-------------------------------------------------------------
+% \appendix
+% \chapterstyle{pdxapp}
+
+% \chapter{Python Codes}
+% \input{Appendix Code}
+% \label{Appendix code}
+
+% \appendix
+% \chapterstyle{pdxapp}
+
+% \setcounter{chapter}{-1}
+% % \chapter{Python Code}
+% \chapter{Experts’ Evaluation Datasets}
+% \input{Appendix_Stuff}
+% \label{Appendix}
+
+
+%  Appenddix2.tex
+%-------------------------------------------------------------
+\end{document}
+%-------------------------------------------------------------
+
+
+
+
+
+
+
