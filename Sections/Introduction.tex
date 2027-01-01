@@ -1,21 +1,30 @@
 
 \section{Problem Statement}
+The power system has been facing a rapid growth in demand due to data centers deployments and transportation electrification. The \gls{nerc} estimates that aggregate summer peaks will rise by more than 224~GW within ten years~\cite{nerc2025ltra}. Simultaneously, generators supplying over 105~GW at seasonal peaks are retiring due to environmental regulations, and sustainability targets. The new energy infrastructure, such as transmission development, is delayed due to economic challenges and equipment procurement constraints. Such delays affect more than $\sim$43\% of the transmission projects~\cite{doe2026transmission}. Therefore, utilities are actively exploring measures to reduce the demand using infrastructure that are already in service.
+
+
+\gls{cvr} is one such measure; utilities widely use \gls{cvr} to reduce peak demand by lowering the voltage at the distribution level. The \gls{pnnl} optimistically project that, if \gls{cvr} deployed on every U.S. feeder, it would reduce the annual energy use by $\sim$3\%~\cite{schneider2010evaluation}. The \gls{bpa} claims that if a utility reduces its distribution voltage by an average of $\sim$2.5\% over a year, it can achieve an annual energy savings of at least 1\% while maintaining acceptable customer service voltages\footnote{\href{https://www.bpa.gov/-/media/Aep/energy-efficiency/document-library/2026-UDS-Quickstart-Guide.pdf}{Utility Distribution Quickstart Guide, BPA, 2026.}}.
+
+However, \gls{cvr} can lower a feeder voltage to a certain extend that is set by the \gls{ansi} standard. The minimum allowable voltage at any point of a residential feeder is $0.95$ \textit{p.u.} of the nominal feeder voltage. Because the voltage drops along a feeder, 
+
+
+% is mainly limited by two constraints. First, the service voltage must remain within the \gls{ansi} limits of 0.95-1.05~\textit{p.u.}~\cite{jha2019bi}. As such, traditional \gls{cvr} schemes regulate the voltage against the end-of-line measurements. Second, energy savings rely on how loads respond to the voltage reduction. A resistive water heater, for instance, draws less power at a lower voltage, but operates for a longer period. This behavior causes 
 
 \section{Background}
-
+\gls{cvr} is defined as~\cite{schneider2010evaluation}
 \subsection{Transmission \& Distribution Lines}
+
+\subsection{Service Voltage Constraints}
 
 \subsection{Conservation Voltage Reduction}
 
+\subsubsection{Integrated Resource Planning}
+
 \subsection{Inverter-based Resources}
 
-\subsection{Standards}
+\subsection{IEEE 1547 \& Volt-VAr Curves}
 
-\subsection{Integrated Resource Planning}
-
-\subsection{Volt-Var Optimization}
-
-\subsubsection{Volt-Var Curve}
+\subsection{Voltage Sensitivities}
 
 \section{Motivation}
 
